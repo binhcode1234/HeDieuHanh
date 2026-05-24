@@ -1,0 +1,13 @@
+obj-m += dht22_driver.o
+obj-m += fan_driver.o
+
+KDIR := /home/anh/embedded-linux-bbb-labs/buildroot/output/build/linux-6.18.1
+PWD := $(shell pwd)
+CROSS := /home/anh/embedded-linux-bbb-labs/buildroot/output/host/bin/arm-linux-
+
+all:
+        $(MAKE) ARCH=arm CROSS_COMPILE=$(CROSS) -C $(KDIR) M=$(PWD) modules
+
+clean:
+        $(MAKE) -C $(KDIR) M=$(PWD) clean
+
